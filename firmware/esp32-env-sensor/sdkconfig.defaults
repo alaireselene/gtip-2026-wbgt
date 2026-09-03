@@ -1,0 +1,2 @@
+# Target-independent defaults.
+# The chip target is pinned per-chip in sdkconfig.defaults.esp32 / .esp32s3.

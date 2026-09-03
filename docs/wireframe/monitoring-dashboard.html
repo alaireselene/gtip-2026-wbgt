@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>WBGT Field Pilot Monitor Wireframe</title>
+    <style>
+      :root { --ink: #161616; --muted: #525252; --line: #d0d0d0; --panel: #f4f4f4; --blue: #0f62fe; --red: #da1e28; --amber: #f1c21b; --green: #24a148; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.45 Arial, sans-serif; }
+      header { height: 48px; background: var(--ink); color: #fff; display: flex; align-items: center; padding: 0 24px; gap: 22px; }
+      header strong { font-size: 16px; } header span { color: #c6c6c6; } header .right { margin-left: auto; }
+      main { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: calc(100vh - 48px); }
+      nav { border-right: 1px solid var(--line); padding: 16px 0; } nav a { display: block; padding: 12px 24px; color: var(--ink); text-decoration: none; } nav a.active { background: #e8f0ff; border-left: 3px solid var(--blue); padding-left: 21px; font-weight: bold; }
+      section { padding: 28px 32px; max-width: 1500px; } h1 { margin: 0 0 8px; font-size: 28px; } h2 { margin: 0; font-size: 18px; } .sub { color: var(--muted); margin: 0 0 24px; }
+      .alert { border-left: 4px solid var(--red); background: #fff1f1; padding: 14px 16px; display: flex; gap: 18px; margin-bottom: 24px; } .alert > div { min-width: 0; } .alert button { margin-left: auto; align-self: center; background: var(--blue); border: 0; color: #fff; padding: 9px 15px; font-weight: bold; }
+      .health, .grid { display: grid; gap: 16px; } .health { grid-template-columns: repeat(4, 1fr); margin-bottom: 24px; } .grid { grid-template-columns: 3fr 2fr; } .tile, .video, .table { border: 1px solid var(--line); } .tile { min-height: 94px; padding: 14px; background: var(--panel); } .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; } .value { margin-top: 8px; font-size: 21px; font-weight: bold; } .ok { color: #0e6027; } .warn { color: #8a3b00; }
+      .video { background: #262626; color: #fff; min-height: 365px; padding: 16px; position: relative; } .frame { border: 2px solid var(--red); height: 252px; margin: 28px 10%; display: grid; place-items: center; color: #a8a8a8; } .badge { display: inline-block; background: var(--red); padding: 4px 8px; font-size: 12px; font-weight: bold; }
+      .risk { padding: 20px; background: var(--panel); } .risk .number { font-size: 48px; margin: 22px 0 0; font-weight: bold; } .tag { display: inline-block; padding: 4px 8px; background: #ffe7a0; color: #5f4400; font-weight: bold; font-size: 13px; }
+      table { width: 100%; border-collapse: collapse; } th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; } th { background: var(--panel); color: var(--muted); font-size: 12px; text-transform: uppercase; } .table { margin-top: 24px; } .tabular { font-variant-numeric: tabular-nums; }
+      @media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } nav { display: flex; min-width: 0; max-width: 100%; overflow-x: auto; border-bottom: 1px solid var(--line); } nav a { flex: 0 0 auto; white-space: nowrap; padding: 10px 16px; } section { min-width: 0; padding: 20px 16px; } .health, .grid { grid-template-columns: minmax(0, 1fr); } .alert { flex-direction: column; } .alert button { margin-left: 0; align-self: flex-start; } .table { overflow-x: auto; } header { padding: 0 16px; } header span { display: none; } }
+    </style>
+  </head>
+  <body>
+    <header><strong>WBGT Field Pilot</strong><span>Safety monitoring</span><span class="right">Site: Pilot Site 01 | Supervisor</span></header>
+    <main>
+      <nav aria-label="Primary"><a class="active" href="#monitor">Monitor</a><a href="#alerts">Alerts</a><a href="#history">History</a><a href="#devices">Devices</a><a href="#settings">Settings</a></nav>
+      <section id="monitor">
+        <h1>Monitor</h1><p class="sub">Pilot Site 01. Live state updates locally.</p>
+        <div class="alert"><div><strong>Critical fall event awaiting acknowledgement</strong><br>Camera 01 confirmed an event 00:02:14 ago.</div><button type="button">Acknowledge alert</button></div>
+        <div class="health">
+          <div class="tile"><div class="label">Camera stream</div><div class="value ok">Healthy</div><div>Last frame: 0.3 s ago</div></div>
+          <div class="tile"><div class="label">Outdoor WBGT</div><div class="value tabular warn">28.4 C</div><div>Estimated, weather age 8 min</div></div>
+          <div class="tile"><div class="label">Indoor WBGT</div><div class="value">Unavailable</div><div>Sensor required</div></div>
+          <div class="tile"><div class="label">Push delivery</div><div class="value ok">Healthy</div><div>ntfy last attempt delivered</div></div>
+        </div>
+        <div class="grid">
+          <article class="video"><h2>Camera 01 live preview</h2><span class="badge">CONFIRMED FALL</span><div class="frame">Annotated live frame</div><div>Local stream only. Frame age <span class="tabular">0.3 s</span></div></article>
+          <article class="risk"><h2>Heat-risk screening</h2><p class="number tabular">28.4 C</p><span class="tag">HIGH RISK</span><p>Outdoor estimate. Moderate work, unacclimatized default. Verify at site.</p><hr><div class="label">Thermal signal</div><p>Person association unavailable: thermal source not configured.</p></article>
+        </div>
+        <article class="table" id="alerts"><h2 style="padding:16px">Recent alerts</h2><table><thead><tr><th>Time</th><th>Event</th><th>Source</th><th>State</th><th>Owner</th></tr></thead><tbody><tr><td class="tabular">10:42:18</td><td>Fall event</td><td>Camera 01</td><td>Critical, unacknowledged</td><td>Unassigned</td></tr><tr><td class="tabular">10:18:03</td><td>Heat-risk screening</td><td>Weather estimate</td><td>High risk</td><td>Supervisor</td></tr></tbody></table></article>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+menu "Environment Sensor Configuration"
+
+    config ENV_SENSOR_WIFI_SSID
+        string "Wi-Fi SSID"
+        default "change-me"
+
+    config ENV_SENSOR_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default "change-me"
+
+    config ENV_SENSOR_SERVER_URL
+        string "API server base URL (scheme://host:port)"
+        default "http://192.168.49.29:8000"
+        help
+            Base URL of the WBGT pilot API. Telemetry is POSTed to
+            <base URL>/sensors/env-telemetry.
+
+    config ENV_SENSOR_DEVICE_ID
+        string "Device id"
+        default "env-sensor-01"
+        help
+            Must match ENV_SENSOR_DEVICE_ID on the API server.
+
+    config ENV_SENSOR_INGEST_TOKEN
+        string "Ingest token"
+        default "change-me"
+        help
+            Shared secret sent in the X-Device-Token header. Must match
+            ENV_SENSOR_INGEST_TOKEN on the API server.
+
+    choice ENV_SENSOR_TYPE
+        prompt "Temperature/humidity sensor type"
+        default ENV_SENSOR_TYPE_SHT3X
+
+        config ENV_SENSOR_TYPE_SHT3X
+            bool "SHT3x (I2C)"
+
+        config ENV_SENSOR_TYPE_DHT22
+            bool "DHT22 / AM2302 (single-wire)"
+
+        config ENV_SENSOR_TYPE_DHT11
+            bool "DHT11 (single-wire)"
+    endchoice
+
+    config ENV_SENSOR_SHT3X_SDA_GPIO
+        int "SHT3x SDA GPIO number"
+        depends on ENV_SENSOR_TYPE_SHT3X
+        default 8
+        range 0 48
+
+    config ENV_SENSOR_SHT3X_SCL_GPIO
+        int "SHT3x SCL GPIO number"
+        depends on ENV_SENSOR_TYPE_SHT3X
+        default 9
+        range 0 48
+
+    config ENV_SENSOR_SHT3X_I2C_ADDR
+        hex "SHT3x I2C address"
+        depends on ENV_SENSOR_TYPE_SHT3X
+        default 0x44
+        help
+            0x44 with the ADDR pin low (default on most breakout boards),
+            0x45 with the ADDR pin high.
+
+    config ENV_SENSOR_DHT_GPIO
+        int "DHT data GPIO number"
+        depends on ENV_SENSOR_TYPE_DHT11 || ENV_SENSOR_TYPE_DHT22
+        default 4
+        range 0 48
+
+    config ENV_SENSOR_INTERVAL_SECONDS
+        int "Telemetry interval (seconds)"
+        default 15
+        range 5 3600
+
+endmenu

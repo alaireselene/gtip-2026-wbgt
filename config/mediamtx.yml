@@ -1,0 +1,17 @@
+api: true
+apiAddress: :9997
+rtsp: true
+rtspEncryption: "no"
+rtspTransports: [tcp]
+rtspAddress: :8554
+rtmp: false
+srt: false
+moq: false
+webrtc: true
+webrtcAddress: :8889
+webrtcLocalUDPAddress: :8189
+hls: false
+authInternalUsers: []
+paths:
+  camera-01:
+    source: publisher

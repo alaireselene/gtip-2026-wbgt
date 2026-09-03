@@ -1,0 +1,44 @@
+[project]
+name = "wbgt-field-pilot"
+version = "0.1.0"
+description = "Local safety-monitoring field pilot"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "httpx>=0.28",
+  "lap>=0.5.12",
+  "numpy<2",
+  "pydantic-settings>=2.0",
+  "pwdlib[argon2]>=0.3",
+  "torch==2.2.2",
+  "torchvision==0.17.2",
+  "ultralytics>=8.3",
+  "uvicorn[standard]>=0.32",
+  "thermofeel==2.2.0",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.28", "pytest>=8.3", "ruff>=0.9"]
+
+[tool.pytest.ini_options]
+pythonpath = ["apps/api/src", "apps/worker"]
+testpaths = ["apps/api/tests", "apps/worker/tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["wbgt_pilot"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+torchvision = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
